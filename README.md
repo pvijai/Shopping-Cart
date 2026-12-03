@@ -2,7 +2,7 @@
 
 CSEN 278, Fall 2026, Assignment 6 (Option A: Extend the Online Store App)
 
-- **GitHub:** `<add repository link>`
+- **GitHub:** `[<add repository link>](https://github.com/pvijai/Shopping-Cart)`
 - **Live demo (AWS):** `<add deployment link>`
 
 ## Description
