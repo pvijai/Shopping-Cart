@@ -1,4 +1,4 @@
-# Shoe Store (Ruby on Rails)
+# Shoe Online Store (Ruby on Rails)
 
 CSEN 278, Fall 2026, Assignment 6 (Option A: Extend the Online Store App)
 
