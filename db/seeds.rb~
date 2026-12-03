@@ -1,0 +1,98 @@
+# ---------- Users ----------
+admin = User.find_or_create_by!(email: "admin@example.com") do |u|
+  u.name = "Admin"
+  u.password = "password"
+  u.password_confirmation = "password"
+  u.admin = true
+end
+
+sam = User.find_or_create_by!(email: "sam@example.com") do |u|
+  u.name = "Sam Carter"
+  u.password = "password"
+  u.password_confirmation = "password"
+end
+
+priya = User.find_or_create_by!(email: "priya@example.com") do |u|
+  u.name = "Priya Shah"
+  u.password = "password"
+  u.password_confirmation = "password"
+end
+
+# ---------- Products (shoes) ----------
+shoes = [
+  { name: "Stride Runner Pro",   price: 89.99,  image: "runner.jpg",
+    description: "Lightweight running shoe with breathable mesh and responsive cushioning for daily miles." },
+  { name: "Urban Classic Low",   price: 64.50,  image: "classic.jpg",
+    description: "Clean low-top sneaker in white leather. Goes with everything." },
+  { name: "Court Master High",   price: 109.00, image: "court.jpg",
+    description: "High-top basketball shoe with ankle support and a grippy rubber outsole." },
+  { name: "Trail Blazer GTX",    price: 134.95, image: "trail.jpg",
+    description: "Waterproof trail runner with deep lugs for muddy and rocky terrain." },
+  { name: "Canvas Everyday",     price: 42.00,  image: "canvas.jpg",
+    description: "Simple canvas slip-on, light and easy for warm days." },
+  { name: "Cloud Walker Comfort", price: 74.99, image: "walker.jpg",
+    description: "All-day walking shoe with a memory-foam insole and wide toe box." },
+  { name: "Summit Hiker Boot",   price: 149.00, image: "boot.jpg",
+    description: "Durable leather hiking boot with full ankle support and a cushioned midsole." },
+  { name: "Slide Recovery",      price: 29.99,  image: "slide.jpg",
+    description: "Soft, supportive slides for post-workout recovery or the pool." },
+  { name: "Heritage Loafer",     price: 119.00, image: "loafer.jpg",
+    description: "Polished leather loafer for office days and dinners out." },
+  { name: "Velocity Racer",      price: 159.00, image: "racer.jpg",
+    description: "Carbon-plated racing shoe built for speed on race day." }
+]
+
+shoes.each do |attrs|
+  product = Product.find_or_initialize_by(name: attrs[:name])
+  product.description = attrs[:description]
+  product.price       = attrs[:price]
+  product.save!
+
+  # Attach an image only if the file exists and none is attached yet
+  path = Rails.root.join("db", "seed_images", attrs[:image])
+  if File.exist?(path) && !product.image.attached?
+    product.image.attach(io: File.open(path), filename: attrs[:image], content_type: "image/jpeg")
+  end
+end
+
+puts "Seeded #{Product.count} products"
+
+# ---------- Reviews ----------
+reviews = [
+  [sam,   "Stride Runner Pro",   5, "Super light and comfortable. Ran a half marathon in these."],
+  [priya, "Stride Runner Pro",   4, "Great cushioning, runs a little narrow."],
+  [sam,   "Urban Classic Low",   4, "Looks great with jeans and stays clean easily."],
+  [priya, "Cloud Walker Comfort", 5, "Best walking shoes I've owned. Zero foot pain after a day of travel."],
+  [sam,   "Trail Blazer GTX",    3, "Grippy and waterproof, but it took a while to break in."],
+  [priya, "Heritage Loafer",     4, "Nice finish and comfortable after a short break-in."]
+]
+
+reviews.each do |user, product_name, rating, comment|
+  product = Product.find_by!(name: product_name)
+  Review.find_or_create_by!(user: user, product: product) do |r|
+    r.rating  = rating
+    r.comment = comment
+  end
+end
+
+puts "Seeded #{Review.count} reviews"
+
+# ---------- Sample orders ----------
+if Order.count.zero?
+  [
+    [sam,   "Sam Carter", "123 Main St, San Jose, CA 95112",
+      [["Stride Runner Pro", 1], ["Canvas Everyday", 2]]],
+    [priya, "Priya Shah", "456 Oak Ave, Santa Clara, CA 95050",
+      [["Cloud Walker Comfort", 1]]]
+  ].each do |user, name, address, items|
+    order = Order.create!(user: user, name: name, email: user.email, address: address)
+    cart  = Cart.create!
+    items.each do |product_name, qty|
+      Cartprod.create!(cart: cart, order: order,
+                       product: Product.find_by!(name: product_name), quantity: qty)
+    end
+  end
+end
+
+puts "Seeded #{Order.count} orders"
+
