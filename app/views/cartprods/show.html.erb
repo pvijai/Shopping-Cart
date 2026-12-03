@@ -1,0 +1,10 @@
+<p style="color: green"></p>
+
+<%= render @cartprod %>
+
+<div>
+  <%= link_to "Edit this cartprod", edit_cartprod_path(@cartprod) %> |
+  <%= link_to "Back to cartprods", cartprods_path %>
+
+  <%= button_to "Destroy this cartprod", @cartprod, method: :delete %>
+</div>

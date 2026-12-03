@@ -1,0 +1,26 @@
+<div id="<%= dom_id product %>">
+  <div>
+    <strong>Name:</strong>
+    <%= product.name %>
+  </div>
+
+  <div>
+    <strong>Description:</strong>
+    <%= product.description %>
+  </div>
+
+  <div>
+    <strong>Image:</strong>
+    <% if product.image.attached? %>
+    <%= image_tag product.image, alt: product.name, style: "max-width: 300px;" %>
+  <% else %>
+    <p>No image</p>
+  <% end %>
+  </div>
+
+  <div>
+    <strong>Price:</strong>
+    <%= product.price %>
+  </div>
+
+</div>

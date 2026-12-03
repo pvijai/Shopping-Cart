@@ -1,0 +1,27 @@
+<h1>Catalog</h1>
+
+<%= form_with url: root_path, method: :get, class: "search-form" do |f| %>
+  <%= f.text_field :q, value: params[:q], placeholder: "Search shoes..." %>
+  <%= f.submit "Search", name: nil %>
+  <%= link_to "Clear", root_path if params[:q].present? %>
+<% end %>
+
+<% if @products.empty? %>
+  <p>No shoes match “<%= params[:q] %>”.</p>
+<% else %>
+  <div class="tiles">
+    <% @products.each do |product| %>
+      <div class="tile">
+        <% if product.image.attached? %>
+          <%= image_tag product.image, alt: product.name %>
+        <% else %>
+          <div class="no-image">No image</div>
+        <% end %>
+        <h3><%= link_to product.name, product %></h3>
+        <p class="desc"><%= truncate(product.description, length: 70) %></p>
+        <p class="price"><%= number_to_currency(product.price) %></p>
+        <%= button_to "Add to Cart", cartprods_path(product_id: product.id), method: :post, class: "btn" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

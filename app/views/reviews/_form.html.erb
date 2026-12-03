@@ -1,0 +1,22 @@
+<%= form_with model: [product, review] do |form| %>
+  <% if review.errors.any? %>
+    <div id="error_explanation">
+      <ul>
+        <% review.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :rating %><br>
+    <%= form.select :rating, (1..5).to_a, prompt: "Choose" %>
+  </div>
+  <div>
+    <%= form.label :comment %><br>
+    <%= form.text_area :comment, rows: 4 %>
+  </div>
+
+  <%= form.submit %>
+<% end %>

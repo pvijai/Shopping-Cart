@@ -1,0 +1,25 @@
+body.carts .cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+body.carts .cart-table th,
+body.carts .cart-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+body.carts .cart-table th { background: #eef1f5; }
+
+body.carts .qty-form { display: flex; gap: 6px; align-items: center; }
+body.carts .qty-form input[type=number] { width: 60px; padding: 4px; }
+
+body.carts .checkout {
+  background: #e8833a;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+}

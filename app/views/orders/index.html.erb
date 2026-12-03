@@ -1,0 +1,35 @@
+<% content_for :title, "Orders" %>
+
+<h1><%= current_user.admin? ? "All Orders" : "My Orders" %></h1>
+
+<% if @orders.empty? %>
+  <p>No orders yet.</p>
+  <%= link_to "Start shopping", root_path %>
+<% else %>
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Order #</th>
+        <th>Date</th>
+        <% if current_user.admin? %><th>Customer</th><% end %>
+        <th>Items</th>
+        <th>Total</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <tr>
+          <td>#<%= order.id %></td>
+          <td><%= order.created_at.strftime("%b %d, %Y") %></td>
+          <% if current_user.admin? %>
+            <td><%= order.user.name %></td>
+          <% end %>
+          <td><%= order.cartprods.sum(:quantity) %></td>
+          <td><%= number_to_currency(order.total) %></td>
+          <td><%= link_to "View", order %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

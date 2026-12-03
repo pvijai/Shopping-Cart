@@ -1,0 +1,168 @@
+/* ---------- Shared layout (every page) ---------- */
+body {
+  font-family: system-ui, sans-serif;
+  background: #f6f7f9;
+  color: #222;
+  margin: 0;
+}
+
+.banner {
+  background: #1f3a5f;
+  color: #fff;
+  padding: 16px 24px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.layout { display: flex; }
+.banner {
+  background: #1f3a5f;
+  color: #fff;
+  padding: 16px 24px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.banner a { color: #fff; text-decoration: none; }
+
+.banner .user-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: .95rem;
+  font-weight: 400;
+}
+.banner .user-info a:hover { text-decoration: underline; }
+
+.banner form { margin: 0; }
+.banner .logout {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+.banner .logout:hover { background: rgba(255,255,255,.15); }
+.side {
+  width: 180px;
+  padding: 20px;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.side a {
+  display: block;
+  padding: 8px 0;
+  color: #1f3a5f;
+  text-decoration: none;
+}
+.side a:hover { text-decoration: underline; }
+.side .who { display: block; padding: 8px 0; color: #555; font-size: .9rem; }
+
+.main { flex: 1; padding: 24px; }
+
+/* ---------- Flash messages ---------- */
+.flash { padding: 10px 24px; font-size: .95rem; }
+.flash.notice { background: #e8f5e9; color: #1b5e20; }
+.flash.alert  { background: #ffebee; color: #b71c1c; }
+
+/* ---------- Forms and buttons (login, signup, orders) ---------- */
+.main form div { margin-bottom: 12px; }
+.main input[type=text],
+.main input[type=email],
+.main input[type=password],
+.main input[type=number],
+.main textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-width: 260px;
+  font: inherit;
+}
+.main input[type=submit],
+.main button {
+  background: #e8833a;
+  color: #fff;
+  border: 0;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+.main input[type=submit]:hover,
+.main button:hover { background: #cf6f29; }
+
+#error_explanation {
+  background: #ffebee;
+  border: 1px solid #c62828;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}/* ---------- Shared layout (every page) ---------- */
+body {
+  font-family: system-ui, sans-serif;
+  background: #f6f7f9;
+  color: #222;
+  margin: 0;
+}
+
+/* ---------- Forms and buttons (login, signup, orders) ---------- */
+.main form div { margin-bottom: 12px; }
+.main input[type=text],
+.main input[type=email],
+.main input[type=password],
+.main input[type=number],
+.main textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  min-width: 260px;
+  font: inherit;
+}
+.main input[type=submit],
+.main button {
+  background: #e8833a;
+  color: #fff;
+  border: 0;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+.main input[type=submit]:hover,
+.main button:hover { background: #cf6f29; }
+
+#error_explanation {
+  background: #ffebee;
+  border: 1px solid #c62828;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.reviews { margin-top: 32px; }
+.review {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.review .stars, .reviews .avg { color: #e8a317; }
+.review small { color: #777; margin-left: 8px; }
+.review form { display: inline; }
+.review button { background: none; color: #c62828; padding: 0; }
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.search-form input[type=text] { flex: 1; max-width: 360px; }

@@ -1,0 +1,26 @@
+<% content_for :title, "Products" %>
+
+<h1>Manage Products</h1>
+<%= link_to "New Product", new_product_path, class: "new-link" %>
+
+<div class="tiles">
+  <% @products.each do |product| %>
+    <div class="tile">
+      <% if product.image.attached? %>
+        <%= image_tag product.image, alt: product.name %>
+      <% else %>
+        <div class="no-image">No image</div>
+      <% end %>
+
+      <h3><%= product.name %></h3>
+      <p class="price"><%= number_to_currency(product.price) %></p>
+
+      <div class="actions">
+        <%= link_to "Show", product %>
+        <%= link_to "Edit", edit_product_path(product) %>
+        <%= button_to "Delete", product, method: :delete,
+              form: { data: { turbo_confirm: "Delete this product?" } } %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,47 @@
+<h1>Your Cart</h1>
+
+<% if @cart.cartprods.empty? %>
+  <p>Your cart is empty.</p>
+  <%= link_to "Continue shopping", root_path %>
+<% else %>
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @cart.cartprods.includes(:product).each do |item| %>
+        <tr>
+          <td><%= link_to item.product.name, item.product %></td>
+          <td><%= number_to_currency(item.product.price) %></td>
+          <td>
+            <%= form_with model: item, class: "qty-form" do |f| %>
+              <%= f.number_field :quantity, min: 1, value: item.quantity %>
+              <%= f.submit "Update" %>
+            <% end %>
+          </td>
+          <td><%= number_to_currency(item.subtotal) %></td>
+          <td>
+            <%= button_to "Remove", item, method: :delete %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3"><strong>Total</strong></td>
+        <td colspan="2"><strong><%= number_to_currency(@cart.total) %></strong></td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <p>
+    <%= link_to "Continue shopping", root_path %> |
+    <%= link_to "Checkout", new_order_path, class: "checkout" %>
+  </p>
+<% end %>

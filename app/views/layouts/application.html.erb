@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Online Store</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag :all, "data-turbo-track": "reload" %>
+</head>
+<body class="<%= controller.controller_name %>">
+
+  <header class="banner">
+    <span class="brand"><%= link_to "My Online Store", root_path %></span>
+
+    <span class="user-info">
+      <% if logged_in? %>
+        Hi, <%= current_user.name %><%= " (admin)" if current_user.admin? %>
+        <%= button_to "Log out", logout_path, method: :delete, class: "logout" %>
+      <% else %>
+        <%= link_to "Log in", login_path %>
+        <%= link_to "Sign up", new_user_path %>
+      <% end %>
+    </span>
+  </header>
+
+  <div class="layout">
+    <nav class="side">
+      <%= link_to "Home", root_path %>
+      <%= link_to "Cart", cart_path(@cart) if @cart %>
+
+      <% if logged_in? %>
+      <%= link_to (current_user.admin? ? "All Orders" : "My Orders"), orders_path %>
+      <% end %>
+
+      <% if current_user&.admin? %>
+        <%= link_to "Manage Products", products_path %>
+      <% end %>
+    </nav>
+
+    <main class="main">
+      <% flash.each do |type, message| %>
+        <div class="flash <%= type %>"><%= message %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<% content_for :title, @product.name %>
+
+<%= render @product %>
+
+<%= button_to "Add to Cart", cartprods_path(product_id: @product.id), method: :post, class: "btn" %>
+
+<div class="product-links">
+  <%= link_to "Back to catalog", root_path %>
+
+  <% if current_user&.admin? %>
+    | <%= link_to "Edit this product", edit_product_path(@product) %>
+    <%= button_to "Delete this product", @product, method: :delete,
+          form: { data: { turbo_confirm: "Delete this product?" } } %>
+  <% end %>
+</div>
+
+<section class="reviews">
+  <h2>Reviews</h2>
+
+  <% if @product.average_rating %>
+    <p class="avg">
+      <%= "★" * @product.average_rating.round %><%= "☆" * (5 - @product.average_rating.round) %>
+      <%= @product.average_rating %> / 5 (<%= pluralize(@reviews.size, "review") %>)
+    </p>
+  <% else %>
+    <p>No reviews yet.</p>
+  <% end %>
+
+  <% @reviews.each do |review| %>
+    <div class="review">
+      <strong><%= review.user.name %></strong>
+      <span class="stars"><%= "★" * review.rating %><%= "☆" * (5 - review.rating) %></span>
+      <small><%= review.created_at.strftime("%b %d, %Y") %></small>
+      <p><%= review.comment %></p>
+
+      <% if review.user == current_user %>
+        <%= link_to "Edit", edit_product_review_path(@product, review) %>
+        <%= button_to "Delete", product_review_path(@product, review),
+              method: :delete,
+              form: { data: { turbo_confirm: "Delete your review?" } } %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <h3>Write a review</h3>
+  <% if !logged_in? %>
+    <p><%= link_to "Log in", login_path %> to write a review.</p>
+  <% elsif @my_review %>
+    <p>You've already reviewed this product. You can edit your review above.</p>
+  <% else %>
+    <%= render "reviews/form", product: @product, review: @new_review %>
+  <% end %>
+</section>
