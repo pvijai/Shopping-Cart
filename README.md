@@ -128,3 +128,5 @@ any 3-digit CVV. Other numbers that pass the check: `4111 1111 1111 1111` and
 ## Deployment (AWS)
 
 EC2 INSTANCE has been used
+<img width="1161" height="506" alt="Pasted Graphic" src="https://github.com/user-attachments/assets/2bd3e6f1-81cd-4ef8-978a-fcd184583f76" />
+
