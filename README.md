@@ -82,7 +82,7 @@ new order.
 Requirements: Ruby 3.2 or newer, Bundler, SQLite 3.
 
 ```bash
-git clone [<repository link>](https://github.com/pvijai/Shopping-Cart)
+git clone (https://github.com/pvijai/Shopping-Cart)
 cd shoppingCart
 bundle install
 bin/rails db:setup      # creates the database, loads the schema and runs the seeds
