@@ -89,7 +89,7 @@ bin/rails db:setup      # creates the database, loads the schema and runs the se
 bin/rails server
 ```
 
-Open http://localhost:3000.
+Open http://54.221.2.56:3000/
 
 To reset the data at any time: `bin/rails db:reset`
 
