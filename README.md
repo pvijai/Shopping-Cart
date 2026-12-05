@@ -3,7 +3,7 @@
 CSEN 278, Fall 2026, Assignment 6 (Option A: Extend the Online Store App)
 
 - **GitHub:** `https://github.com/pvijai/Shopping-Cart`
-- **Live demo (AWS):** `<add deployment link>`
+- **Live demo (AWS):** `(http://54.221.2.56:3000/)`
 
 ## Description
 
@@ -127,4 +127,4 @@ any 3-digit CVV. Other numbers that pass the check: `4111 1111 1111 1111` and
 
 ## Deployment (AWS)
 
-`<describe the service used, for example EC2 or Elastic Beanstalk, plus any environment variables or setup commands>`
+EC2 INSTANCE has been used
